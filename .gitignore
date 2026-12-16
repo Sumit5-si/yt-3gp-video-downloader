@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+*.txt
+!requirements.txt
+*.md
+.venv/

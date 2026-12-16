@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YouTube to 3GP Downloader</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="0df627638e85034b===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'surface': '#0B0B0C',
+            'surface-container': '#141417',
+            'surface-hover': '#1C1C21',
+            'surface-inset': '#0B0B0C',
+            'on-surface': '#FFFFFF',
+            'on-surface-subtle': '#E4E4E7',
+            'on-surface-variant': '#A1A1AA',
+            'outline': '#27272A',
+            'primary': '#C6F431',
+            'on-primary': '#0B0B0C',
+            'primary-hover': '#B4E022',
+            'primary-tint': '#1A210B',
+            'accent': '#C6F431',
+            'secondary': '#FFFFFF',
+            'on-secondary': '#0B0B0C',
+            'secondary-hover': '#E4E4E7',
+            'secondary-tint': '#1C1C21',
+            'error': '#ef4444',
+            'error-container': '#2A1215',
+            'on-error-container': '#fecaca',
+            'on-error': '#211B1B',
+            'warning': '#f59e0b',
+            'on-warning': '#1e1b08',
+          },
+          borderRadius: {
+            'sm': '6px',
+            'DEFAULT': '8px',
+            'md': '12px',
+            'lg': '16px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '12px',
+            'gutter-lg': '16px',
+            'gutter-xl': '20px',
+            'section': '24px',
+            'page-margin': '40px',
+          },
+          fontFamily: {
+            'display': ['"Instrument Serif"', 'sans-serif'],
+            'headline': ['"Space Grotesk"', 'sans-serif'],
+            'title': ['"Space Grotesk"', 'sans-serif'],
+            'body': ['"Ubuntu"', 'sans-serif'],
+            'label': ['"Ubuntu"', 'sans-serif'],
+            'mono': ['"Space Mono"', 'monospace'],
+          },
+          fontSize: {
+            'display-serif': ['48px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '400' }],
+            'display-serif-mobile': ['36px', { lineHeight: '40px', letterSpacing: '-0.3px', fontWeight: '400' }],
+            'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-1.2px', fontWeight: '700' }],
+            'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.8px', fontWeight: '700' }],
+            'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+            'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+            'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+            'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+            'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+            'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
+            'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+          },
+          transitionDuration: {
+            'state-change': '150ms',
+            'progress-update': '250ms',
+          },
+          transitionDelay: {
+            'state-change': '0ms',
+            'progress-update': '0ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+            'progress-update': 'ease',
+          },
+        },
+      },
+    };
+    if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+  </script>
+  <script>
+    if (globalThis.tailwind && globalThis.tailwind.config && globalThis.tailwind.config.theme && globalThis.tailwind.config.theme.extend) {
+      globalThis.tailwind.config.theme.extend.fontFamily = {
+        display: ['"Playfair Display"', 'serif'],
+        headline: ['"Playfair Display"', 'serif'],
+        title: ['"Playfair Display"', 'serif'],
+        body: ['"Raleway"', 'sans-serif'],
+        label: ['"Raleway"', 'sans-serif'],
+        mono: ['"Source Code Pro"', 'monospace'],
+      };
+      globalThis.tailwind.config.theme.extend.fontSize = Object.assign(
+        {},
+        globalThis.tailwind.config.theme.extend.fontSize,
+        {
+          'hero-accent': ['60px', { lineHeight: '64px', letterSpacing: '-0.8px', fontWeight: '700' }],
+          'hero-accent-mobile': ['44px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+          'hero-sub': ['36px', { lineHeight: '42px', letterSpacing: '-0.4px', fontWeight: '700' }],
+          'hero-sub-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        }
+      );
+    }
+  </script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&amp;family=Raleway:wght@400;500;700&amp;family=Source+Code+Pro:wght@400;700&amp;display=swap"
+    rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+    rel="stylesheet">
+  <style>
+    .material-symbols-outlined,
+    .material-symbols-rounded,
+    .material-symbols-sharp,
+    .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+  </style>
+</head>
+
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div
+    class="min-h-[1024px] w-full relative overflow-hidden flex flex-col items-center px-gutter-lg py-gutter-lg sm:py-gutter-xl"
+    data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Ambient Media Wave Imagery -->
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+      <img
+        src="https://lh3.googleusercontent.com/aida/ALJJyrAxuMx4FF2kPWFjkQ2ySCHcGU4msQw0V6Zs4URm31Zcmpxc4ta1xrORRwZSt007d8X3JSvCIHwNfO9KiAmHcG5_AE1557pbO7exmIouthSYho6Z01I9UEMd2v_lFSVx_otCjOnOhe8O4zhj4m-Z155iVUvC7R_7AbsjfrVEe-NruLjsrbiPJ2LpbopLHGcFwqvFHL7UpCE7-zgSD_Ff504FM82l7wMkUmiPbuEVEe-aRl3oTUAmkGWCcPqRLkEjcA"
+        alt class="w-full h-full object-cover opacity-30"
+        data-stitch-original-src="a7f72d48a2b0a8b1===../../images/variant_media_wave_bg.jpg">
+      <div class="absolute inset-0 bg-gradient-to-b from-surface/70 via-surface/60 to-surface"></div>
+    </div>
+
+    <!-- Top Navigation Bar -->
+    <nav aria-label="Top bar" class="relative z-10 w-full max-w-5xl flex items-center justify-between mb-page-margin">
+      <a href="#"
+        class="inline-flex items-center gap-gutter-sm font-headline text-headline-md text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm">
+        <span class="w-2.5 h-2.5 rounded-full bg-accent shrink-0" aria-hidden="true"></span>
+        <span data-design-text-token="headline-md">SamTools</span>
+      </a>
+      <button type="button" id="support-btn" data-component-id="button-with-icon" data-component-type="button"
+        data-component-variant="with-icon" aria-label="Contact Us" title="Contact Us"
+        class="inline-flex items-center justify-center gap-gutter-sm bg-surface-container hover:bg-surface-hover text-on-surface border border-outline px-gutter-md py-gutter-sm rounded transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">support_agent</span>
+        <span data-design-text-token="label-lg" class="font-body text-label-lg whitespace-nowrap">Contact Us</span>
+      </button>
+    </nav>
+
+    <main class="relative z-10 w-full max-w-[780px] flex flex-col gap-gutter-xl">
+
+      <!-- Centered Page Header -->
+      <header class="flex flex-col items-center text-center gap-gutter-sm">
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display"
+          data-design-text-token="hero-sub"
+          class="font-headline text-hero-sub-mobile sm:text-hero-sub text-on-surface text-balance">
+          <span data-design-text-token="hero-accent"
+            class="block text-accent font-display italic text-hero-accent-mobile sm:text-hero-accent">Download</span>
+          <span class="block">Youtube Videos into 3GP</span>
+        </h1>
+        <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body"
+          data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">Paste any
+          YouTube video link to download directly in 3GP, MP4, or M4A.</p>
+      </header>
+
+      <!-- Lookup Card -->
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated"
+        aria-label="YouTube URL Lookup"
+        class="bg-surface-container border border-outline rounded-md p-gutter-xl flex flex-col gap-gutter-lg">
+        <!-- Mode Switcher (Tabs) -->
+        <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal"
+          class="w-full">
+          <div role="tablist" aria-label="Download mode" class="grid grid-cols-2 gap-gutter-sm">
+            <button type="button" role="tab" id="mode-video-btn" aria-selected="true" tabindex="0"
+              class="bg-primary-tint border border-accent text-on-surface px-gutter-lg py-gutter-md rounded text-center transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+              <span data-design-text-token="label-lg" class="font-body text-label-lg">Single Video</span>
+            </button>
+            <button type="button" role="tab" id="mode-playlist-btn" aria-selected="false" tabindex="-1"
+              class="bg-surface-inset hover:bg-surface-hover border border-outline text-on-surface-variant hover:text-on-surface px-gutter-lg py-gutter-md rounded text-center transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+              <span data-design-text-token="label-lg" class="font-body text-label-lg">Youtube Playlist</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Search / URL Form -->
+        <form id="lookup-form" class="flex flex-col sm:flex-row gap-gutter-sm">
+          <label class="flex-1 flex flex-col">
+            <span class="sr-only">YouTube URL</span>
+            <input type="text" id="url-input" placeholder="https://www.youtube.com/watch?v=..." required
+              class="w-full bg-surface-inset text-on-surface placeholder-on-surface-variant border border-outline rounded px-gutter-lg py-gutter-md font-body text-body-md focus:border-accent focus:ring-1 focus:ring-accent focus:outline-none transition-colors duration-state-change ease-state-change">
+          </label>
+          <button type="submit" id="fetch-btn" data-component-id="button-primary" data-component-type="button"
+            data-component-variant="primary"
+            class="inline-flex items-center justify-center bg-primary hover:bg-primary-hover text-on-primary px-gutter-xl py-gutter-md rounded font-body whitespace-nowrap transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:opacity-60 disabled:cursor-not-allowed">
+            <span id="fetch-btn-label" data-design-text-token="label-lg" class="text-label-lg">Get Download Links</span>
+          </button>
+        </form>
+
+        <!-- Error Alert (hidden by default) -->
+        <div id="error-box" role="alert" hidden
+          class="bg-error-container border border-error text-on-error-container px-gutter-lg py-gutter-md rounded font-body text-body-md">
+        </div>
+      </section>
+
+      <!-- Result Card (hidden on initial visit until user submits a URL) -->
+      <section id="result-card" hidden data-component-id="card-elevated" data-component-type="card"
+        data-component-variant="elevated" aria-label="Available Download Formats"
+        class="bg-surface-container border border-outline rounded-md p-gutter-xl flex flex-col gap-gutter-lg">
+        <!-- Video / Playlist Header -->
+        <div class="flex flex-col sm:flex-row sm:items-center gap-gutter-lg">
+          <div
+            class="w-full sm:w-40 aspect-video bg-surface-inset border border-outline rounded flex flex-col items-center justify-center gap-gutter-xs shrink-0 relative overflow-hidden">
+            <img id="thumb" src="" alt="Thumbnail" hidden class="absolute inset-0 w-full h-full object-cover z-10" />
+            <span class="material-symbols-outlined text-headline-lg text-accent" aria-hidden="true">smart_display</span>
+            <span id="thumb-badge" data-design-text-token="label-sm"
+              class="font-mono text-label-sm text-on-surface-subtle tabular-nums">3:33</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs min-w-0">
+            <h2 id="video-title" data-design-text-token="title-lg"
+              class="font-headline text-title-lg text-on-surface text-balance">
+              Classic Feature Phone 3GP Demo — Moto A10V Playback Test
+            </h2>
+            <p id="video-sub" data-design-text-token="body-sm"
+              class="font-body text-body-sm text-on-surface-variant tabular-nums">
+              RetroMobile Lab • 3:33
+            </p>
+          </div>
+        </div>
+
+        <!-- Live Progress Box -->
+        <div id="progress-box" hidden
+          class="bg-surface-inset border border-outline rounded p-gutter-lg flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span id="progress-text" data-design-text-token="body-sm"
+              class="font-body text-body-sm text-on-surface-subtle">
+              Starting download...
+            </span>
+            <span id="progress-pct" data-design-text-token="label-sm"
+              class="font-mono text-label-sm text-accent tabular-nums">
+              5%
+            </span>
+          </div>
+          <div class="w-full h-2.5 bg-outline rounded-full overflow-hidden">
+            <div id="progress-bar" class="h-full bg-accent transition-all duration-progress-update ease-progress-update"
+              style="width: 5%;"></div>
+          </div>
+        </div>
+
+        <!-- Format List (all 6 presets from app.py) -->
+        <div id="format-list" class="flex flex-col gap-gutter-sm">
+          <!-- Preset 1: 3gp_240 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action"
+            class="bg-surface-inset border border-outline rounded px-gutter-lg py-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <strong data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">3GP
+                (240p)</strong>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Mobile 3GP •
+                240p • MPEG-4 + AAC</span>
+            </div>
+            <button type="button" data-format="3gp_240" data-ext="3gp"
+              class="dl-btn inline-flex items-center justify-center bg-secondary hover:bg-secondary-hover text-on-secondary px-gutter-lg py-gutter-sm rounded font-body whitespace-nowrap transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary disabled:opacity-60 disabled:cursor-not-allowed">
+              <span data-design-text-token="label-lg" class="text-label-lg">Download .3gp</span>
+            </button>
+          </article>
+
+          <!-- Preset 2: 3gp_144 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action"
+            class="bg-surface-inset border border-outline rounded px-gutter-lg py-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <strong data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">3GP
+                (144p)</strong>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Ultra-light
+                3GP • 144p • MPEG-4 + AAC</span>
+            </div>
+            <button type="button" data-format="3gp_144" data-ext="3gp"
+              class="dl-btn inline-flex items-center justify-center bg-secondary hover:bg-secondary-hover text-on-secondary px-gutter-lg py-gutter-sm rounded font-body whitespace-nowrap transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary disabled:opacity-60 disabled:cursor-not-allowed">
+              <span data-design-text-token="label-lg" class="text-label-lg">Download .3gp</span>
+            </button>
+          </article>
+
+          <!-- Preset 3: 3gp_moto_a10v -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action"
+            class="bg-surface-inset border border-outline rounded px-gutter-lg py-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <strong data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">3GP (Moto
+                A10V • H.263)</strong>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Feature
+                Phone 3GP • 176×144 • H.263 + AMR-NB (Use if 144p fails)</span>
+            </div>
+            <button type="button" data-format="3gp_moto_a10v" data-ext="3gp"
+              class="dl-btn inline-flex items-center justify-center bg-secondary hover:bg-secondary-hover text-on-secondary px-gutter-lg py-gutter-sm rounded font-body whitespace-nowrap transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary disabled:opacity-60 disabled:cursor-not-allowed">
+              <span data-design-text-token="label-lg" class="text-label-lg">Download .3gp</span>
+            </button>
+          </article>
+
+          <!-- Preset 4: mp4_360 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action"
+            class="bg-surface-inset border border-outline rounded px-gutter-lg py-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <strong data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">MP4
+                (360p)</strong>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Standard MP4
+                • 360p • Video + Audio</span>
+            </div>
+            <button type="button" data-format="mp4_360" data-ext="mp4"
+              class="dl-btn inline-flex items-center justify-center bg-secondary hover:bg-secondary-hover text-on-secondary px-gutter-lg py-gutter-sm rounded font-body whitespace-nowrap transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary disabled:opacity-60 disabled:cursor-not-allowed">
+              <span data-design-text-token="label-lg" class="text-label-lg">Download .mp4</span>
+            </button>
+          </article>
+
+          <!-- Preset 5: mp4_720 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action"
+            class="bg-surface-inset border border-outline rounded px-gutter-lg py-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <strong data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">MP4 (720p
+                HD)</strong>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">HD MP4 • Up
+                to 720p • Video + Audio</span>
+            </div>
+            <button type="button" data-format="mp4_720" data-ext="mp4"
+              class="dl-btn inline-flex items-center justify-center bg-secondary hover:bg-secondary-hover text-on-secondary px-gutter-lg py-gutter-sm rounded font-body whitespace-nowrap transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary disabled:opacity-60 disabled:cursor-not-allowed">
+              <span data-design-text-token="label-lg" class="text-label-lg">Download .mp4</span>
+            </button>
+          </article>
+
+          <!-- Preset 6: m4a_audio -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action"
+            class="bg-surface-inset border border-outline rounded px-gutter-lg py-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <strong data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">M4A (Audio
+                Only)</strong>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Audio only •
+                AAC / M4A</span>
+            </div>
+            <button type="button" data-format="m4a_audio" data-ext="m4a"
+              class="dl-btn inline-flex items-center justify-center bg-secondary hover:bg-secondary-hover text-on-secondary px-gutter-lg py-gutter-sm rounded font-body whitespace-nowrap transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary disabled:opacity-60 disabled:cursor-not-allowed">
+              <span data-design-text-token="label-lg" class="text-label-lg">Download .m4a</span>
+            </button>
+          </article>
+        </div>
+
+        <!-- Direct 3GP Link (Single Video mode) -->
+        <p id="direct-tip" data-design-text-token="body-sm"
+          class="font-body text-body-sm text-on-surface-variant break-all">
+          Direct 3GP link:
+          <code id="direct-link" data-design-text-token="mono-sm"
+            class="font-mono text-mono-sm text-on-surface-subtle bg-surface-inset px-gutter-sm py-gutter-xs rounded-sm border border-outline">/download?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DdQw4w9WgXcQ&amp;format=3gp_240</code>
+        </p>
+      </section>
+
+      <!-- Compact Moto A10V Guide Note (from moto_a10v_guide.txt) -->
+
+
+    </main>
+  </div>
+
+  <script>
+    const modeVideoBtn = document.getElementById('mode-video-btn');
+    const modePlaylistBtn = document.getElementById('mode-playlist-btn');
+    const urlInput = document.getElementById('url-input');
+    const fetchBtn = document.getElementById('fetch-btn');
+    const fetchBtnLabel = document.getElementById('fetch-btn-label');
+    const lookupForm = document.getElementById('lookup-form');
+    const errorBox = document.getElementById('error-box');
+    const resultCard = document.getElementById('result-card');
+    const thumb = document.getElementById('thumb');
+    const videoTitle = document.getElementById('video-title');
+    const videoSub = document.getElementById('video-sub');
+    const thumbBadge = document.getElementById('thumb-badge');
+    const formatList = document.getElementById('format-list');
+    const directTip = document.getElementById('direct-tip');
+    const directLink = document.getElementById('direct-link');
+    const progressBox = document.getElementById('progress-box');
+    const progressText = document.getElementById('progress-text');
+    const progressPct = document.getElementById('progress-pct');
+    const progressBar = document.getElementById('progress-bar');
+
+    let currentMode = 'video';
+    let currentVideoUrl = '';
+    let activePollTimer = null;
+
+    function setButtonsDisabled(disabled) {
+      document.querySelectorAll('.dl-btn').forEach((btn) => {
+        btn.disabled = disabled;
+      });
+    }
+
+    function stopPolling() {
+      if (activePollTimer) {
+        clearInterval(activePollTimer);
+        activePollTimer = null;
+      }
+    }
+
+    function setMode(mode) {
+      currentMode = mode;
+      const isPlaylist = mode === 'playlist';
+
+      modeVideoBtn.setAttribute('aria-selected', String(!isPlaylist));
+      modePlaylistBtn.setAttribute('aria-selected', String(isPlaylist));
+      modeVideoBtn.tabIndex = isPlaylist ? -1 : 0;
+      modePlaylistBtn.tabIndex = isPlaylist ? 0 : -1;
+
+      modeVideoBtn.className = !isPlaylist
+        ? 'bg-primary-tint border border-accent text-on-surface px-gutter-lg py-gutter-md rounded text-center transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent'
+        : 'bg-surface-inset hover:bg-surface-hover border border-outline text-on-surface-variant hover:text-on-surface px-gutter-lg py-gutter-md rounded text-center transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent';
+
+      modePlaylistBtn.className = isPlaylist
+        ? 'bg-primary-tint border border-accent text-on-surface px-gutter-lg py-gutter-md rounded text-center transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent'
+        : 'bg-surface-inset hover:bg-surface-hover border border-outline text-on-surface-variant hover:text-on-surface px-gutter-lg py-gutter-md rounded text-center transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent';
+
+      urlInput.placeholder = isPlaylist
+        ? 'https://www.youtube.com/playlist?list=...'
+        : 'https://www.youtube.com/watch?v=...';
+      fetchBtnLabel.textContent = isPlaylist ? 'Get Playlist Links' : 'Get Download Links';
+
+      stopPolling();
+      setButtonsDisabled(false);
+      resultCard.hidden = true;
+      progressBox.hidden = true;
+      errorBox.hidden = true;
+    }
+
+    modeVideoBtn.addEventListener('click', () => setMode('video'));
+    modePlaylistBtn.addEventListener('click', () => setMode('playlist'));
+
+    async function startDownload(formatKey) {
+      stopPolling();
+      errorBox.hidden = true;
+      progressBox.hidden = false;
+      progressText.textContent = 'Starting download...';
+      progressPct.textContent = '5%';
+      progressBar.style.width = '5%';
+      setButtonsDisabled(true);
+
+      try {
+        const res = await fetch('/api/prepare?url=' + encodeURIComponent(currentVideoUrl) + '&format=' + encodeURIComponent(formatKey) + '&mode=' + encodeURIComponent(currentMode));
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error(data.error || 'Failed to start download.');
+        }
+
+        const jobId = data.jobId;
+        activePollTimer = setInterval(async () => {
+          try {
+            const sRes = await fetch('/api/status/' + encodeURIComponent(jobId));
+            const sData = await sRes.json();
+            if (!sRes.ok) {
+              throw new Error(sData.error || 'Failed to check status.');
+            }
+
+            const pct = sData.progress || 0;
+            progressText.textContent = sData.message || 'Working...';
+            progressPct.textContent = pct + '%';
+            progressBar.style.width = pct + '%';
+
+            if (sData.status === 'ready' && sData.fileUrl) {
+              stopPolling();
+              setButtonsDisabled(false);
+
+              const a = document.createElement('a');
+              a.href = sData.fileUrl;
+              a.style.display = 'none';
+              document.body.appendChild(a);
+              a.click();
+              document.body.removeChild(a);
+            } else if (sData.status === 'error') {
+              stopPolling();
+              setButtonsDisabled(false);
+              progressBox.hidden = true;
+              errorBox.textContent = sData.error || 'Download failed.';
+              errorBox.hidden = false;
+            }
+          } catch (pollErr) {
+            stopPolling();
+            setButtonsDisabled(false);
+            progressBox.hidden = true;
+            errorBox.textContent = pollErr.message;
+            errorBox.hidden = false;
+          }
+        }, 700);
+      } catch (err) {
+        setButtonsDisabled(false);
+        progressBox.hidden = true;
+        errorBox.textContent = err.message;
+        errorBox.hidden = false;
+      }
+    }
+
+    function renderFormatOptions(options, isPlaylist) {
+      formatList.innerHTML = '';
+      options.forEach((opt) => {
+        const article = document.createElement('article');
+        article.setAttribute('data-component-id', 'card-action');
+        article.setAttribute('data-component-type', 'card');
+        article.setAttribute('data-component-variant', 'action');
+        article.className = 'bg-surface-inset border border-outline rounded px-gutter-lg py-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md';
+
+        const infoDiv = document.createElement('div');
+        infoDiv.className = 'flex flex-col gap-gutter-xs';
+
+        const titleEl = document.createElement('strong');
+        titleEl.setAttribute('data-design-text-token', 'title-md');
+        titleEl.className = 'font-headline text-title-md text-on-surface';
+        titleEl.textContent = opt.label;
+
+        const descEl = document.createElement('span');
+        descEl.setAttribute('data-design-text-token', 'body-sm');
+        descEl.className = 'font-body text-body-sm text-on-surface-variant';
+        descEl.textContent = opt.description;
+
+        infoDiv.appendChild(titleEl);
+        infoDiv.appendChild(descEl);
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.setAttribute('data-format', opt.key);
+        btn.setAttribute('data-ext', opt.ext);
+        btn.className = 'dl-btn inline-flex items-center justify-center bg-secondary hover:bg-secondary-hover text-on-secondary px-gutter-lg py-gutter-sm rounded font-body whitespace-nowrap transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary disabled:opacity-60 disabled:cursor-not-allowed';
+
+        const btnLabel = document.createElement('span');
+        btnLabel.setAttribute('data-design-text-token', 'label-lg');
+        btnLabel.className = 'text-label-lg';
+        btnLabel.textContent = isPlaylist ? 'Download ZIP' : ('Download .' + opt.ext);
+        btn.appendChild(btnLabel);
+
+        btn.addEventListener('click', () => startDownload(opt.key));
+
+        article.appendChild(infoDiv);
+        article.appendChild(btn);
+        formatList.appendChild(article);
+      });
+    }
+
+    lookupForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const url = urlInput.value.trim();
+      if (!url) {
+        errorBox.textContent = 'Please provide a YouTube URL.';
+        errorBox.hidden = false;
+        resultCard.hidden = true;
+        return;
+      }
+
+      stopPolling();
+      errorBox.hidden = true;
+      resultCard.hidden = true;
+      progressBox.hidden = true;
+      fetchBtn.disabled = true;
+      fetchBtnLabel.textContent = 'Loading...';
+
+      try {
+        const res = await fetch('/api/info?url=' + encodeURIComponent(url) + '&mode=' + encodeURIComponent(currentMode));
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error(data.error || 'Failed to load video info.');
+        }
+
+        const isPlaylist = data.mode === 'playlist';
+        currentVideoUrl = url;
+        if (data.thumbnail) {
+          thumb.src = data.thumbnail;
+          thumb.hidden = false;
+        } else {
+          thumb.src = '';
+          thumb.hidden = true;
+        }
+
+        videoTitle.textContent = data.title || 'YouTube Video';
+        videoSub.textContent = [data.uploader, data.duration].filter(Boolean).join(' • ');
+        thumbBadge.textContent = data.duration || '-';
+
+        renderFormatOptions(data.options || [], isPlaylist);
+
+        if (isPlaylist) {
+          directTip.hidden = true;
+        } else {
+          const first3gp = (data.options || []).find((o) => o.key === '3gp_240');
+          directTip.hidden = false;
+          directLink.textContent = first3gp ? (window.location.origin + first3gp.downloadUrl) : '';
+        }
+
+        resultCard.hidden = false;
+      } catch (err) {
+        errorBox.textContent = err.message;
+        errorBox.hidden = false;
+      } finally {
+        fetchBtn.disabled = false;
+        fetchBtnLabel.textContent = currentMode === 'playlist' ? 'Get Playlist Links' : 'Get Download Links';
+      }
+    });
+  </script>
+
+
+</body>
+
+</html>
