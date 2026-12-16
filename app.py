@@ -675,8 +675,8 @@ class DownloaderHandler(BaseHTTPRequestHandler):
 
 
 def main():
-    server = ThreadingHTTPServer(("127.0.0.1", PORT), DownloaderHandler)
-    print(f"YouTube to 3GP Downloader running at http://127.0.0.1:{PORT}")
+    server = ThreadingHTTPServer(("0.0.0.0", PORT), DownloaderHandler)
+    print(f"YouTube to 3GP Downloader running at http://0.0.0.0:{PORT}")
     print("Press Ctrl+C to stop.")
     try:
         server.serve_forever()
