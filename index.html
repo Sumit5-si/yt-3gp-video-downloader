@@ -145,7 +145,7 @@
 
 <body class="bg-surface text-on-surface font-body antialiased">
   <div
-    class="min-h-[1024px] w-full relative overflow-hidden flex flex-col items-center px-gutter-lg py-gutter-lg sm:py-gutter-xl"
+    class="min-h-screen w-full relative overflow-hidden flex flex-col items-center px-gutter-lg py-gutter-lg sm:py-gutter-xl"
     data-stitch-vh="min-h-[1024px]===min-h-screen">
     <!-- Ambient Media Wave Imagery -->
     <div aria-hidden="true" class="pointer-events-none absolute inset-0 z-0 overflow-hidden">
@@ -157,33 +157,34 @@
     </div>
 
     <!-- Top Navigation Bar -->
-    <nav aria-label="Top bar" class="relative z-10 w-full max-w-5xl flex items-center justify-between mb-page-margin">
+    <nav aria-label="Top bar" class="relative z-10 w-full max-w-5xl flex items-center justify-between mb-6">
       <a href="#"
         class="inline-flex items-center gap-gutter-sm font-headline text-headline-md text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm">
         <span class="w-2.5 h-2.5 rounded-full bg-accent shrink-0" aria-hidden="true"></span>
-        <span data-design-text-token="headline-md">SamTools</span>
+        <span data-design-text-token="headline-md">Developed by Sumit</span>
       </a>
-      <button type="button" id="support-btn" data-component-id="button-with-icon" data-component-type="button"
-        data-component-variant="with-icon" aria-label="Contact Us" title="Contact Us"
+      <a href="mailto:your-email@example.com?subject=YouTube%20to%203GP%20Downloader%20Support" id="support-btn"
+        data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon"
+        aria-label="Contact Us via Email" title="Send Email"
         class="inline-flex items-center justify-center gap-gutter-sm bg-surface-container hover:bg-surface-hover text-on-surface border border-outline px-gutter-md py-gutter-sm rounded transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
-        <span class="material-symbols-outlined text-title-md" aria-hidden="true">support_agent</span>
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">mail</span>
         <span data-design-text-token="label-lg" class="font-body text-label-lg whitespace-nowrap">Contact Us</span>
-      </button>
+      </a>
     </nav>
 
-    <main class="relative z-10 w-full max-w-[780px] flex flex-col gap-gutter-xl">
+    <main class="relative z-10 w-full max-w-[880px] my-auto py-8 flex flex-col gap-gutter-xl">
 
       <!-- Centered Page Header -->
-      <header class="flex flex-col items-center text-center gap-gutter-sm">
+      <header class="w-full flex flex-col items-center text-center gap-gutter-md px-2">
         <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display"
           data-design-text-token="hero-sub"
-          class="font-headline text-hero-sub-mobile sm:text-hero-sub text-on-surface text-balance">
+          class="w-full font-headline text-[30px] leading-[38px] sm:text-[44px] sm:leading-[54px] tracking-wide font-bold text-on-surface">
           <span data-design-text-token="hero-accent"
-            class="block text-accent font-display italic text-hero-accent-mobile sm:text-hero-accent">Download</span>
-          <span class="block">Youtube Videos into 3GP</span>
+            class="block text-accent font-display italic text-[46px] leading-[52px] sm:text-[68px] sm:leading-[74px] tracking-normal mb-1">Download</span>
+          <span class="block sm:tracking-tight">YouTube Videos into 3GP</span>
         </h1>
         <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body"
-          data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">Paste any
+          data-design-text-token="body-md" class="max-w-2xl font-body text-body-md sm:text-[16px] text-on-surface-variant text-pretty">Paste any
           YouTube video link to download directly in 3GP, MP4, or M4A.</p>
       </header>
 
