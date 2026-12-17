@@ -23,6 +23,34 @@ JOBS_LOCK = threading.Lock()
 JOBS = {}
 
 
+def get_cookie_file() -> str | None:
+    candidates = [
+        os.environ.get("YT_COOKIES_FILE", "").strip(),
+        "/etc/secrets/cookies.txt",
+        str(BASE_DIR / "cookies.txt"),
+    ]
+    for path in candidates:
+        if path and Path(path).is_file():
+            return path
+    return None
+
+
+def build_ydl_opts(**extra) -> dict:
+    opts = {
+        "quiet": True,
+        "no_warnings": True,
+        "retries": 5,
+        "fragment_retries": 5,
+        "socket_timeout": 20,
+        "extractor_args": {"youtube": {"player_client": ["android", "tv", "web"]}},
+    }
+    cookie_file = get_cookie_file()
+    if cookie_file:
+        opts["cookiefile"] = cookie_file
+    opts.update(extra)
+    return {k: v for k, v in opts.items() if v is not None}
+
+
 def get_ffmpeg_exe() -> str:
     system_ffmpeg = shutil.which("ffmpeg")
     if system_ffmpeg:
@@ -210,17 +238,14 @@ def prepare_media_file(url: str, fmt_key: str, job_id: str = None):
 
     try:
         out_template = str(tmp_path / "source.%(ext)s")
-        ydl_opts = {
-            "quiet": True,
-            "no_warnings": True,
-            "noplaylist": True,
-            "format": preset["yt_format"],
-            "outtmpl": out_template,
-            "ffmpeg_location": ffmpeg_exe,
-            "progress_hooks": [progress_hook],
-            "merge_output_format": "mp4" if preset["ext"] in ("3gp", "mp4") else None,
-        }
-        ydl_opts = {k: v for k, v in ydl_opts.items() if v is not None}
+        ydl_opts = build_ydl_opts(
+            noplaylist=True,
+            format=preset["yt_format"],
+            outtmpl=out_template,
+            ffmpeg_location=ffmpeg_exe,
+            progress_hooks=[progress_hook],
+            merge_output_format="mp4" if preset["ext"] in ("3gp", "mp4") else None,
+        )
 
         if job_id:
             update_job(job_id, status="downloading", progress=5, message="Starting download from YouTube...")
@@ -326,13 +351,11 @@ def prepare_playlist_file(url: str, fmt_key: str, job_id: str = None):
         if job_id:
             update_job(job_id, status="downloading", progress=3, message="Loading playlist items...")
 
-        flat_opts = {
-            "quiet": True,
-            "no_warnings": True,
-            "extract_flat": True,
-            "skip_download": True,
-            "noplaylist": False,
-        }
+        flat_opts = build_ydl_opts(
+            extract_flat=True,
+            skip_download=True,
+            noplaylist=False,
+        )
         with yt_dlp.YoutubeDL(flat_opts) as ydl:
             pl_info = ydl.extract_info(url, download=False)
 
@@ -366,16 +389,13 @@ def prepare_playlist_file(url: str, fmt_key: str, job_id: str = None):
                 item_dir = tmp_path / f"item_{idx}"
                 item_dir.mkdir(parents=True, exist_ok=True)
                 try:
-                    ydl_opts = {
-                        "quiet": True,
-                        "no_warnings": True,
-                        "noplaylist": True,
-                        "format": preset["yt_format"],
-                        "outtmpl": str(item_dir / "source.%(ext)s"),
-                        "ffmpeg_location": ffmpeg_exe,
-                        "merge_output_format": "mp4" if preset["ext"] in ("3gp", "mp4") else None,
-                    }
-                    ydl_opts = {k: v for k, v in ydl_opts.items() if v is not None}
+                    ydl_opts = build_ydl_opts(
+                        noplaylist=True,
+                        format=preset["yt_format"],
+                        outtmpl=str(item_dir / "source.%(ext)s"),
+                        ffmpeg_location=ffmpeg_exe,
+                        merge_output_format="mp4" if preset["ext"] in ("3gp", "mp4") else None,
+                    )
 
                     info = download_with_retries(
                         ydl_opts,
@@ -451,7 +471,7 @@ class DownloaderHandler(BaseHTTPRequestHandler):
     server_version = "YT3GPDownloader/1.1"
 
     def log_message(self, fmt, *args):
-        print(f"[{self.address_string()}] {fmt % args}")
+        print(f"[{self.client_address[0]}] {fmt % args}")
 
     def send_json(self, status_code: int, payload: dict):
         body = json.dumps(payload).encode("utf-8")
@@ -533,13 +553,11 @@ class DownloaderHandler(BaseHTTPRequestHandler):
             return
 
         is_playlist = mode == "playlist"
-        ydl_opts = {
-            "quiet": True,
-            "no_warnings": True,
-            "noplaylist": not is_playlist,
-            "extract_flat": is_playlist,
-            "skip_download": True,
-        }
+        ydl_opts = build_ydl_opts(
+            noplaylist=not is_playlist,
+            extract_flat=is_playlist,
+            skip_download=True,
+        )
         try:
             with yt_dlp.YoutubeDL(ydl_opts) as ydl:
                 info = ydl.extract_info(url, download=False)
