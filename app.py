@@ -30,8 +30,15 @@ def get_cookie_file() -> str | None:
         str(BASE_DIR / "cookies.txt"),
     ]
     for path in candidates:
-        if path and Path(path).is_file():
-            return path
+        src = Path(path) if path else None
+        if src and src.is_file():
+            if not path.startswith("/etc/secrets/") and os.access(src, os.W_OK):
+                return str(src)
+            writable = Path(tempfile.gettempdir()) / "yt3gp_cookies.txt"
+            with JOBS_LOCK:
+                if not writable.exists() or src.stat().st_mtime > writable.stat().st_mtime:
+                    shutil.copyfile(src, writable)
+            return str(writable)
     return None
 
 
